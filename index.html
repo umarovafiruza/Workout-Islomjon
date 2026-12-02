@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#007AFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>Uyda Mashq</title>
+<style>
+:root{--b:#007AFF;--g:#34C759;--bg:#F5F6F8;--c:#fff;--l:#e9eaee;--t:#1c1c1e;--m:#8e8e93;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--c:#1c1c1e;--l:#2c2c2e;--t:#fff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t)}
+#app{max-width:430px;margin:auto;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+main{flex:1;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+h1{margin:0 0 12px;font-size:26px}h2{margin:8px 0}
+nav{display:flex;background:var(--c);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:0;padding:8px 0;font-size:12px;color:var(--m)}nav button.on{color:var(--b);font-weight:700}nav span{display:block;font-size:22px}
+.card{background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--b);color:#fff;font-size:17px;font-weight:700}
+.btn.g{background:var(--g)}.btn.o{background:var(--l);color:var(--t)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{flex:none;padding:11px 15px;border-radius:22px;border:0;background:var(--c);color:var(--t);font-weight:600;font-size:15px}.chip.on{background:var(--b);color:#fff}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{aspect-ratio:1;border-radius:12px;border:0;background:var(--l);color:var(--t);font-weight:700;font-size:16px}
+.day.d{background:var(--g);color:#fff}.day.sel{outline:3px solid var(--b)}.day:disabled{opacity:.45}
+.ov{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));z-index:5;overflow:auto}.ov.on{display:flex}
+.vw{height:270px;flex:none;border-radius:16px;background:var(--c);position:relative;overflow:hidden;margin:10px 0}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.seg{display:flex;background:var(--l);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;border-radius:8px;padding:9px;background:0;color:var(--t);font-weight:600}.seg .on{background:var(--c);box-shadow:0 1px 3px #0003}
+.ad{margin:14px auto 0;width:320px;max-width:100%;height:50px;border:1px dashed var(--m);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--m);font-size:12px}
+.big{font-size:76px;font-weight:800;text-align:center;color:var(--b);margin:8px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--l);color:var(--t);border-radius:12px;min-height:44px;padding:0 16px;font-size:16px}
+input[type=number],input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--l);background:var(--bg);color:var(--t);font-size:16px}
+.ex{width:100%;border:0;text-align:left;color:var(--t);display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600}.ex small{color:var(--m);font-weight:400;display:block}
+.tag{display:inline-block;background:#ff453a22;color:#ff453a;border-radius:10px;padding:4px 10px;font-weight:600;font-size:14px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.st .card{margin:0;text-align:center}.st b{font-size:24px;display:block;color:var(--b)}.st small{color:var(--m)}
+ol{padding-left:20px}li{margin:6px 0}
+.sw{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sw input{width:26px;height:26px}
+canvas#ch{width:100%;height:160px}
+.vw,.hero{background:var(--nat) center/cover}.hero{border-radius:16px;padding:16px;margin-bottom:12px;color:#0b2a3a}.bar{height:8px;background:#fff9;border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<div id="app">
+<main><section id="s0"></section><section id="s1" hidden></section><section id="s2" hidden></section><section id="s3" hidden></section></main>
+<nav><button data-tab="0" class="on"><span>🏠</span>Bugun</button><button data-tab="1"><span>💪</span>Mashqlar</button><button data-tab="2"><span>📊</span>Natijalar</button><button data-tab="3"><span>⚙️</span>Sozlamalar</button></nav>
+
+<!-- WELCOME -->
+<div class="ov on" id="wl" hidden><div class="hero" style="margin-top:8vh;padding:28px 18px;min-height:200px"><div style="font-size:56px">🌄</div><h1>Xush kelibsiz!</h1><p>Sizni ko‘rib xursandmiz. Bu yerda hech kim shoshirmaydi: o‘z sur’atingizda, sog‘lom va kuchli bo‘lguningizcha doim yoningizdamiz.</p></div><div class="card"><b>Ismingiz nima?</b><input type="text" id="wn" placeholder="Ismingiz" style="margin:10px 0 0"></div><button class="btn" id="wb">Boshlaymiz!</button></div>
+<!-- WORKOUT PLAYER -->
+<div class="ov" id="pl">
+<div class="top"><button class="x" id="plx">✕</button><b id="plp"></b></div>
+<h2 id="pn"></h2>
+<div class="seg"><button data-m="2d" class="on">2D</button><button data-m="3d">3D</button></div>
+<div class="vw" id="pv"></div>
+<div id="pi" style="text-align:center;color:var(--m)"></div>
+<div class="big" id="pb"></div>
+<button class="btn g" id="pd">Bajarildi ✓</button>
+</div>
+
+<!-- REST TIMER -->
+<div class="ov" id="rs">
+<button class="x" id="rq" style="align-self:flex-start">✕ Tugatish</button><h1 style="text-align:center">Dam olish vaqti</h1>
+<div class="big" id="rb"></div>
+<div class="row"><button class="btn o" id="rm">−15s</button><button class="btn o" id="rp">+15s</button></div>
+<button class="btn" id="rk" style="margin-top:10px">O‘tkazib yuborish</button>
+<p id="rn" style="text-align:center;color:var(--m)"></p>
+<div style="flex:1"></div>
+<!-- REKLAMA BLOKI: Google AdSense / Yandex Ads uchun Banner 320x50 (dam olish ekrani pastki qismi) -->
+<div class="ad">Reklama bloki (Banner 320×50)</div>
+</div>
+
+<!-- DONE -->
+<div class="ov" id="dn">
+<div style="flex:1"></div>
+<div class="card" style="text-align:center"><div style="font-size:64px">🎉</div><h1>Tabriklaymiz!</h1><p id="dt"></p></div>
+<!-- REKLAMA BLOKI: Google AdSense / Yandex Ads uchun Banner 320x50 (mashq yakuni tabrik oynasi) -->
+<div class="ad">Reklama bloki (Banner 320×50)</div>
+<div style="flex:1"></div>
+<button class="btn g" id="dx">Yopish</button>
+</div>
+
+<!-- EXERCISE MODAL -->
+<div class="ov" id="md">
+<div class="top"><button class="x" id="mx">← Orqaga</button></div>
+<h2 id="mn"></h2>
+<div class="seg"><button data-m="2d" class="on">2D</button><button data-m="3d">3D</button></div>
+<div class="vw" id="mv"></div>
+<div id="mm"></div>
+<h3>To‘g‘ri bajarish texnikasi</h3><ol id="ms"></ol>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={goal:"fat",done:{fat:[],mus:[],morn:[]},log:[],snd:1,rest:30,w:"",h:"",day:1,name:"",bd:[],hist:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("hw")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hw",JSON.stringify(S))}catch(e){}};
+const NAT="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 270' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7ec8f0'/><stop offset='1' stop-color='#eaf7ff'/></linearGradient></defs><rect width='400' height='270' fill='url(#g)'/><circle cx='335' cy='52' r='28' fill='#FFD54A'/><path d='M0 200L95 105L175 200ZM120 200L225 78L340 200Z' fill='#8fa6bb'/><path d='M190 110L225 78L255 108L240 100L225 115L210 100Z' fill='#fff'/><path d='M0 215Q100 168 200 210T400 200V270H0Z' fill='#66bb6a'/><g fill='#2e7d32'><path d='M28 222l15-44 15 44zM62 226l12-36 12 36zM345 220l15-46 15 46zM318 226l11-32 11 32z'/></g><rect width='400' height='26' y='246' fill='#43a047'/></svg>`);document.documentElement.style.setProperty("--nat",`url("${NAT}")`);
+const G={fat:"Ozish (Yog‘ eritish)",mus:"Mushak chiqarish",morn:"Ertalabki badantarbiya"};
+const GM={"Ko‘krak":"t","Qo‘l":"a","Qorin":"t","Oyoq":"l"};
+const plans={fat:["burpi","knees","squat","lunge"],mus:["push","dpush","squat","lunge","crunch"],morn:["knees","squat","crunch","plank"]};
+/* keyframe: [hipX,hipY,torsoLean°, foot1 x,y, foot2 x,y, hand1 x,y, (hand2 x,y)] */
+const PU=[[-.02,.39,67,-.85,.04,-.85,.04,.45,.04],[.04,.18,81,-.85,.04,-.85,.04,.45,.04]];
+const X=[
+{id:"push",n:"Otjimaniya",g:"Ko‘krak",b:8,kpm:7,T:3,c:-.2,keys:PU,st:["Qo‘llar yelkadan sal keng, tana boshdan oyoqqacha tekis chiziqda.","Tirsaklarni bukib, ko‘krakni yerga yaqinlashtiring.","Nafas chiqarib, yuqoriga itaring. Belni bukmang."]},
+{id:"dpush",n:"Olmos otjimaniya",g:"Qo‘l",b:6,kpm:7,T:3,c:-.2,keys:PU,st:["Qo‘llarni ko‘krak ostida uchburchak qilib yaqin qo‘ying.","Tirsaklarni tanaga yaqin tutib pastga tushing.","Qo‘l orqasi (triceps) kuchi bilan yuqoriga ko‘taring."]},
+{id:"dips",n:"Stulda qo‘l mashqi",g:"Qo‘l",b:8,kpm:6,T:3,c:0,prop:[-.5,.225,.3,.45],keys:[[-.3,.5,0,.5,.04,.5,.04,-.48,.45],[-.3,.25,0,.5,.04,.5,.04,-.48,.45]],st:["Qo‘llarni orqada stul chetiga qo‘ying, oyoqlar oldinda.","Tirsaklarni orqaga bukib, dumbani pastga tushiring.","Qo‘llarni to‘g‘rilab, yuqoriga ko‘tariling."]},
+{id:"crunch",n:"Press (Skruchivaniya)",g:"Qorin",b:12,kpm:5,T:2.8,c:-.1,keys:[[0,.1,-90,.45,.04,.45,.04,-.62,.2],[0,.1,-50,.45,.04,.45,.04,-.45,.55]],st:["Orqangizga yoting, tizzalar bukilgan, qo‘llar bosh orqasida.","Qorin mushaklarini tortib, yelkani yerdan ko‘taring.","Sekin pastga tushing. Bo‘yinni tortmang."]},
+{id:"plank",n:"Planka",g:"Qorin",s:1,b:20,kpm:4,T:4,c:-.2,keys:[[.03,.227,78,-.85,.04,-.85,.04,.82,.04],[.03,.245,77,-.85,.04,-.85,.04,.82,.04]],st:["Tirsakda tayaning, tirsak aynan yelka ostida.","Tana boshdan tovongacha to‘g‘ri chiziq bo‘lsin.","Qorinni tarang tuting, nafas olishni to‘xtatmang."]},
+{id:"squat",n:"Prisedaniya",g:"Oyoq",b:12,kpm:6,T:3.2,c:0,keys:[[0,.94,0,.05,.04,.05,.04,.5,1.42],[-.3,.5,40,.05,.04,.05,.04,.52,.9]],st:["Oyoqlar yelka kengligida, qo‘llar oldinga.","Dumbani orqaga tortib, o‘tirgandek pastga tushing.","Tovondan itarib tik turing. Tizza barmoqdan oshmasin."]},
+{id:"lunge",n:"Vipadlar",g:"Oyoq",b:8,kpm:6,T:3.5,c:0,keys:[[0,.78,0,.45,.04,-.45,.04,.1,.85],[0,.45,0,.45,.04,-.5,.15,.1,.52]],st:["Katta qadam tashlab, bir oyoqni oldinga qo‘ying.","Orqa tizzani yerga yaqinlashtirib pastga tushing.","Oldingi oyoq bilan itarib qayting, oyoqni almashtiring."]},
+{id:"knees",n:"Baland tizzalar",g:"Oyoq",s:1,b:20,kpm:10,T:1.4,c:0,keys:[[0,.9,0,.3,.5,-.05,.04,-.25,1.2,.3,1.3],[0,.88,0,.1,.04,0,.04,.1,1.1,.05,1.1],[0,.9,0,-.05,.04,.3,.5,.3,1.3,-.25,1.2],[0,.88,0,.1,.04,0,.04,.1,1.1,.05,1.1]],st:["Tik turing, qo‘llar tirsakdan bukilgan.","Tizzani belgacha ko‘tarib, joyida yuguring.","Tez va yengil sakrang, qo‘llar bilan yordam bering."]},
+{id:"burpi",n:"Burpi",g:"Oyoq",b:6,kpm:11,T:5,c:-.1,keys:[[0,.94,0,.05,.04,.05,.04,0,.9],[-.25,.5,70,.05,.04,.05,.04,.35,.08],PU[0],[-.25,.5,70,.05,.04,.05,.04,.35,.08],[0,1.1,0,.05,.25,.05,.25,.05,2]],st:["Tik turing, so‘ng cho‘qqayib, qo‘llarni yerga qo‘ying.","Oyoqlarni orqaga tashlab, planka holatiga o‘ting.","Oyoqlarni qaytarib, yuqoriga sakrang va qo‘llarni ko‘taring."]}];
+const kk=a=>a.length<11?[...a,a[7],a[8]]:a;
+X.forEach(e=>{e.keys=e.keys.map(kk);e.gm=GM[e.g]});
+const XI=id=>X.find(e=>e.id==id);
+
+/* ---------- Pose + IK ---------- */
+function ik(a,t,l1,l2,s){let dx=t[0]-a[0],dy=t[1]-a[1];const D=Math.hypot(dx,dy)||1e-4,d=Math.min(D,l1+l2-1e-3),k=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-k*k)),ux=dx/D,uy=dy/D;return[[a[0]+ux*k-s*h*uy,a[1]+uy*k+s*h*ux],[a[0]+ux*d,a[1]+uy*d]]}
+function joints(ex,t){const K=ex.keys,n=K.length;let u=(t/ex.T%1)*n,i=Math.floor(u),f=u-i;f*=f*(3-2*f);const A=K[i],B=K[(i+1)%n],p=A.map((v,j)=>v+(B[j]-v)*f),H=[p[0],p[1]],L=p[2]*Math.PI/180,d=[Math.sin(L),Math.cos(L)],Sh=[H[0]+.5*d[0],H[1]+.5*d[1]];
+return{H,Sh,N:[H[0]+.72*d[0],H[1]+.72*d[1]],l:[0,1].map(i=>ik(H,[p[3+2*i],p[4+2*i]],.45,.45,1)),a:[0,1].map(i=>ik(Sh,[p[7+2*i],p[8+2*i]],.3,.28,-1))}}
+
+/* ---------- Viewer (2D canvas + Three.js 3D) ---------- */
+const V={mode:"2d",el:null,ex:null,t0:0,w:0,az:.7,el_:.25,c2:document.createElement("canvas"),R:null};
+V.x2=V.c2.getContext("2d");
+const BASE="#9aa5b8",HL="#ff453a";
+try{if(typeof THREE=="undefined")throw 0;const T=THREE;V.R=new T.WebGLRenderer({antialias:true,alpha:true});V.R.setClearColor(0,0);
+const sc=V.sc=new T.Scene();V.cam=new T.PerspectiveCamera(35,1,.1,50);
+sc.add(new T.AmbientLight(0xffffff,.75));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);sc.add(dl);
+V.m0=new T.MeshStandardMaterial({color:BASE,roughness:.6});V.mh=new T.MeshStandardMaterial({color:HL,roughness:.5});
+const sk=new T.MeshStandardMaterial({color:"#f1c9a5",roughness:.7}),mk=(r,l,k)=>{const m=new T.Mesh(new T.CapsuleGeometry(r,l,4,12),V.m0);m.k=k;sc.add(m);return m};
+V.ms={t:mk(.12,.5,"t"),th:[mk(.07,.45,"l"),mk(.07,.45,"l")],sh:[mk(.055,.45,"l"),mk(.055,.45,"l")],ua:[mk(.045,.3,"a"),mk(.045,.3,"a")],fa:[mk(.04,.28,"a"),mk(.04,.28,"a")]};
+V.ms.t.scale.z=1.25;V.hd=new T.Mesh(new T.SphereGeometry(.11,20,16),sk);sc.add(V.hd);
+V.pr=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:"#c69c6d"}));sc.add(V.pr);
+const gr=new T.Mesh(new T.CircleGeometry(1.8,48),new T.MeshStandardMaterial({color:"#d1d1d6"}));gr.rotation.x=-Math.PI/2;gr.position.y=-.01;sc.add(gr);
+let dr=0,lx=0,ly=0;const cv=V.R.domElement;
+cv.addEventListener("pointerdown",e=>{dr=1;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!dr)return;V.az-=(e.clientX-lx)*.012;V.el_=Math.max(.02,Math.min(1.3,V.el_+(e.clientY-ly)*.008));lx=e.clientX;ly=e.clientY});
+cv.addEventListener("pointerup",()=>dr=0);
+}catch(e){V.R=null}
+V.setEx=()=>{if(!V.R)return;const e=V.ex,m=V.ms;[m.t,...m.th,...m.sh,...m.ua,...m.fa].forEach(x=>x.material=x.k==e.gm?V.mh:V.m0);V.pr.visible=!!e.prop;if(e.prop)V.pr.scale.set(e.prop[2],e.prop[3],.5),V.pr.position.set(e.prop[0],e.prop[1],0)};
+V.size=()=>{const el=V.el,w=V.w=el.clientWidth,h=el.clientHeight,r=Math.min(devicePixelRatio||1,2);V.c2.width=w*r;V.c2.height=h*r;if(V.R){V.R.setPixelRatio(r);V.R.setSize(w,h,false);V.cam.aspect=w/h;V.cam.updateProjectionMatrix()}};
+V.setMode=m=>{if(m=="3d"&&!V.R){alert("3D rejim ishlamadi: Three.js yuklanmadi.");m="2d"}V.mode=m;V.c2.style.display=m=="2d"?"block":"none";if(V.R)V.R.domElement.style.display=m=="3d"?"block":"none";$$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.m==m))};
+V.attach=(el,ex)=>{V.el=el;V.ex=ex;V.t0=performance.now();el.append(V.c2);if(V.R)el.append(V.R.domElement);V.setEx();V.setMode(V.mode);V.size()};
+V.detach=()=>{V.el=null};
+function d2(J){const x=V.x2,c=V.c2,e=V.ex,w=c.width,h=c.height,s=Math.min(w/2.8,h/2.6),ox=w/2-e.c*s,gy=h-16,P=q=>[ox+q[0]*s,gy-q[1]*s],col=k=>e.gm==k?HL:BASE;
+x.clearRect(0,0,w,h);x.strokeStyle="#c7c7cc";x.lineWidth=3;x.beginPath();x.moveTo(0,gy+3);x.lineTo(w,gy+3);x.stroke();
+if(e.prop){x.fillStyle="#c69c6d";const p=e.prop;x.fillRect(...P([p[0]-p[2]/2,p[1]+p[3]/2]),p[2]*s,p[3]*s)}
+const ln=(a,b,r,k)=>{x.strokeStyle=col(k);x.lineWidth=2*r*s;x.lineCap="round";x.beginPath();x.moveTo(...P(a));x.lineTo(...P(b));x.stroke()};
+const limb=i=>{ln(J.H,J.l[i][0],.07,"l");ln(J.l[i][0],J.l[i][1],.055,"l");ln(J.Sh,J.a[i][0],.045,"a");ln(J.a[i][0],J.a[i][1],.04,"a")};
+x.globalAlpha=.55;limb(1);x.globalAlpha=1;ln(J.H,J.Sh,.12,"t");limb(0);
+x.fillStyle="#f1c9a5";x.beginPath();x.arc(...P(J.N),.11*s,0,7);x.fill()}
+function d3(J){const m=V.ms,T=THREE,v=(q,z)=>new T.Vector3(q[0],q[1],z),Y=new T.Vector3(0,1,0),sg=(o,a,b)=>{o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(Y,b.clone().sub(a).normalize())};
+sg(m.t,v(J.H,0),v(J.Sh,0));for(let i=0;i<2;i++){const zl=i?-.1:.1,za=i?-.19:.19;sg(m.th[i],v(J.H,zl),v(J.l[i][0],zl));sg(m.sh[i],v(J.l[i][0],zl),v(J.l[i][1],zl));sg(m.ua[i],v(J.Sh,za),v(J.a[i][0],za));sg(m.fa[i],v(J.a[i][0],za),v(J.a[i][1],za))}
+V.hd.position.set(J.N[0],J.N[1],0);const r=5,tx=V.ex.c,cam=V.cam;cam.position.set(tx+r*Math.sin(V.az)*Math.cos(V.el_),.75+r*Math.sin(V.el_),r*Math.cos(V.az)*Math.cos(V.el_));cam.lookAt(tx,.75,0);V.R.render(V.sc,cam)}
+function loop(){requestAnimationFrame(loop);if(!V.el||!V.el.isConnected||!V.ex||!V.el.clientWidth)return;if(V.w!=V.el.clientWidth)V.size();const J=joints(V.ex,(performance.now()-V.t0)/1000);V.mode=="2d"?d2(J):d3(J)}
+requestAnimationFrame(loop);
+
+/* ---------- Sound ---------- */
+let ac;const aci=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+function beep(){if(!S.snd)return;aci();if(!ac)return;[660,880,1100].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17)})}
+
+/* ---------- Workout flow ---------- */
+let st=[],si=0,tm=0,t0=0,endAt=0,sess={sec:0,kc:0};
+function steps(goal,d){const n=Math.min(5,2+Math.floor(d/15)),r=[];plans[goal].forEach(id=>{const e=XI(id);for(let k=1;k<=n;k++)r.push({e,k,n,v:e.b+(e.s?Math.min(d,90):Math.min(40,Math.floor(d/3)))})});return r}
+function start(){aci();try{navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}st=steps(S.goal,S.day);si=0;sess={sec:0,kc:0};step()}
+function step(){const s=st[si];$("#pl").classList.add("on");$("#plp").textContent=(si+1)+" / "+st.length;$("#pn").textContent=s.e.n;$("#pi").textContent="Yondashuv "+s.k+"/"+s.n+(s.e.s?" · soniya":" · takrorlash");V.attach($("#pv"),s.e);t0=Date.now();clearInterval(tm);
+if(s.e.s){let r=s.v;$("#pb").textContent=r;tm=setInterval(()=>{r--;$("#pb").textContent=Math.max(r,0);if(r<=0){clearInterval(tm);fin()}},1000)}else $("#pb").textContent=s.v+" ×"}
+function fin(){clearInterval(tm);const s=st[si],sec=Math.max(5,Math.round((Date.now()-t0)/1000)),kc=Math.round(s.e.kpm*sec/6)/10;S.log.push({d:Date.now(),sec,kc,id:s.e.id});sess.sec+=sec;sess.kc+=kc;save();if(si>=st.length-1)return end();rest()}
+function rest(){$("#pl").classList.remove("on");V.detach();$("#rs").classList.add("on");endAt=Date.now()+S.rest*1000;$("#rn").textContent="👏 "+pr()+"  Keyingi: "+st[si+1].e.n;clearInterval(tm);tm=setInterval(tick,200);tick()}
+function tick(){const r=Math.ceil((endAt-Date.now())/1000);$("#rb").textContent=Math.max(r,0);if(r<=0){clearInterval(tm);beep();nxt()}}
+function nxt(){clearInterval(tm);$("#rs").classList.remove("on");si++;step()}
+function end(){$("#pl").classList.remove("on");V.detach();const D=S.done[S.goal];if(!D.includes(S.day))D.push(S.day);S.hist.push(Date.now());const nb=newBadges();save();beep();$("#dt").innerHTML=S.day+"-kun bajarildi!<br>Vaqt: <b>"+Math.max(1,Math.round(sess.sec/60))+" daq</b> · Kaloriya: <b>"+Math.round(sess.kc)+" kcal</b><br><br>"+pr()+nb.map(b=>"<br>🏆 Yangi sovrin: <b>"+b[2]+"</b>").join("");$("#dn").classList.add("on");S.day=Math.max(...D)+1;save()}
+const PR=["Barakalla! Siz kuchayapsiz 💪","Ajoyib natija! Davom eting!","Har bir mashq sizni kuchliroq qiladi!","Siz uddaladingiz, juda zo‘r!","Intizomingiz — eng katta kuchingiz!","Bugun kechagidan kuchliroqsiz!"],pr=()=>PR[Math.floor(Math.random()*PR.length)];
+function streak(){const d=new Set(S.hist.map(t=>new Date(t).toDateString()));let n=0,c=new Date();if(!d.has(c.toDateString()))c.setDate(c.getDate()-1);while(d.has(c.toDateString())){n++;c.setDate(c.getDate()-1)}return n}
+const tot=()=>[S.log.reduce((a,l)=>a+l.sec,0),S.log.reduce((a,l)=>a+l.kc,0)];
+const B=[["b1","🌱","Birinchi qadam",()=>S.hist.length>=1],["b3","🔥","3 kun ketma-ket",()=>streak()>=3],["b7","⚡","7 kun ketma-ket",()=>streak()>=7],["b10","🥉","10 mashg‘ulot",()=>S.hist.length>=10],["b30","🥈","30 mashg‘ulot",()=>S.hist.length>=30],["b100","🥇","100 mashg‘ulot",()=>S.hist.length>=100],["k1","🔋","1000 kcal",()=>tot()[1]>=1000],["s200","💎","200 yondashuv",()=>S.log.length>=200],["h10","🏃","10 soat mashq",()=>tot()[0]>=36000]];
+function newBadges(){const n=B.filter(b=>!S.bd.includes(b[0])&&b[3]());n.forEach(b=>S.bd.push(b[0]));return n}
+const LV=["Yangi boshlovchi","Faol","Chidamli","Kuchli","Usta","Chempion","Afsona"],lvl=()=>Math.min(LV.length-1,Math.floor(S.hist.length/15));
+function hero(){const h=new Date().getHours(),g=h<5?"Xayrli tun":h<12?"Xayrli tong":h<18?"Xayrli kun":"Xayrli kech",n=S.hist.length,L=lvl(),pc=L>=LV.length-1?100:Math.round((n-L*15)/15*100);return`<div class="hero"><b style="font-size:22px">${g}, ${S.name||"do‘st"}! 👋</b><div style="margin:4px 0 10px">${n?"Qaytganingizdan xursandmiz. Bugun yana kuchliroq bo‘lamiz!":"Birinchi mashqingizni boshlaymiz — siz qila olasiz!"}</div><div>🏅 ${LV[L]} · 🔥 ${streak()} kun ketma-ket</div><div class="bar"><i style="width:${pc}%"></i></div></div>`}
+$("#pd").onclick=fin;$("#plx").onclick=()=>{clearInterval(tm);$("#pl").classList.remove("on");V.detach()};
+$("#rm").onclick=()=>{endAt-=15000;tick()};$("#rp").onclick=()=>{endAt+=15000;tick()};$("#rk").onclick=nxt;$("#rq").onclick=()=>{clearInterval(tm);$("#rs").classList.remove("on");tab(0)};
+$("#dx").onclick=()=>{$("#dn").classList.remove("on");tab(0)};
+
+/* ---------- Screens ---------- */
+function rT(){const D=S.done[S.goal],mx=Math.max(0,...D);S.day=Math.min(S.day,mx+1);const sp=steps(S.goal,S.day);
+let h=hero()+'<div class="chips">'+Object.entries(G).map(([k,v])=>`<button class="chip ${k==S.goal?"on":""}" data-g="${k}">${v}</button>`).join("")+'</div><div class="card"><b>Cheksiz reja</b> <small style="color:var(--m)">— kuchli bo‘lguningizcha davom etadi</small><div class="days" style="margin-top:10px">';const o=Math.floor(mx/30)*30;
+for(let d=o+1;d<=o+30;d++){const ok=d<=mx+1;h+=`<button class="day ${D.includes(d)?"d":""} ${d==S.day?"sel":""}" data-d="${d}" ${ok?"":"disabled"}>${ok?d+(D.includes(d)?"✓":""):"🔒"}</button>`}
+h+=`</div></div><div class="card"><b>${S.day}-kun mashqlari</b><ul style="padding-left:18px;margin:8px 0 0">`+plans[S.goal].map(id=>{const e=XI(id),s=sp.find(q=>q.e==e);return`<li>${e.n} — ${s.n} yondashuv × ${s.v}${e.s?" soniya":" takrorlash"}</li>`}).join("")+`</ul></div><button class="btn" id="go">Mashqni boshlash</button>`;
+$("#s0").innerHTML=h}
+let F="";const FL=[["","Barchasi"],["Ko‘krak","Ko‘krak"],["Qo‘l","Qo‘l"],["Qorin","Qorin (Press)"],["Oyoq","Oyoq"]];
+function rC(){$("#s1").innerHTML='<h1>Mashqlar</h1><div class="chips">'+FL.map(([k,v])=>`<button class="chip ${k==F?"on":""}" data-f="${k}">${v}</button>`).join("")+"</div>"+X.filter(e=>!F||e.g==F).map(e=>`<button class="card ex" data-x="${e.id}"><span>${e.n}<small>🎯 ${e.g}</small></span><span>›</span></button>`).join("")}
+function openX(id){const e=XI(id);$("#md").classList.add("on");$("#mn").textContent=e.n;$("#mm").innerHTML='🎯 Ishlaydigan mushak: <span class="tag">'+e.g+"</span> (qizil rangda ko‘rsatilgan)";$("#ms").innerHTML=e.st.map(s=>"<li>"+s+"</li>").join("");V.attach($("#mv"),e)}
+$("#mx").onclick=()=>{$("#md").classList.remove("on");V.detach()};
+const bt=b=>b<18.5?"Vazn yetishmaydi. Ovqatlanishni yaxshilang.":b<25?"Normal vazn. Shunday davom eting!":b<30?"Ortiqcha vazn. Ozish rejasini sinab ko‘ring.":"Semizlik belgisi. Shifokor bilan maslahatlashing.";
+function rS(){const L=S.log,sec=L.reduce((a,l)=>a+l.sec,0),kc=L.reduce((a,l)=>a+l.kc,0),bmi=S.w>0&&S.h>0?S.w/Math.pow(S.h/100,2):0;
+$("#s2").innerHTML=`<h1>Natijalar</h1><div class="st"><div class="card"><b>${L.length}</b><small>Bajarilgan mashq</small></div><div class="card"><b>${Math.round(sec/60)}</b><small>Daqiqa</small></div><div class="card"><b>${Math.round(kc)}</b><small>kcal</small></div></div>
+<div class="card"><b>Haftalik faollik (daqiqa)</b><canvas id="ch"></canvas></div>
+<div class="card"><b>Tana vazni indeksi (BMI)</b><div class="row" style="margin:10px 0"><input type="number" id="iw" placeholder="Vazn, kg" value="${S.w}"><input type="number" id="ih" placeholder="Bo‘y, sm" value="${S.h}"></div><button class="btn" id="bm">Hisoblash</button>${bmi?`<p><b style="font-size:22px">${bmi.toFixed(1)}</b><br>${bt(bmi)}</p>`:""}</div><div class="card"><b>Sovrinlar 🏆</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${B.map(b=>`<div style="text-align:center;opacity:${S.bd.includes(b[0])?1:.3}"><div style="font-size:32px">${b[1]}</div><small>${b[2]}</small></div>`).join("")}</div></div>`;chart()}
+function chart(){const c=$("#ch"),w=c.clientWidth,h=160,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext("2d");x.scale(r,r);const n=new Date();n.setHours(0,0,0,0);const ds=[];for(let i=6;i>=0;i--){const a=n.getTime()-i*864e5;ds.push([a,S.log.filter(l=>l.d>=a&&l.d<a+864e5).reduce((s,l)=>s+l.sec,0)/60])}
+const m=Math.max(5,...ds.map(d=>d[1])),bw=w/7;x.textAlign="center";x.font="12px system-ui";ds.forEach((d,i)=>{const bh=(h-50)*d[1]/m;x.fillStyle="#007AFF";x.fillRect(i*bw+bw*.22,h-22-Math.max(bh,3),bw*.56,Math.max(bh,3));x.fillStyle="#8e8e93";x.fillText(["Ya","Du","Se","Ch","Pa","Ju","Sh"][new Date(d[0]).getDay()],i*bw+bw/2,h-6);if(d[1]>0)x.fillText(Math.round(d[1]),i*bw+bw/2,h-27-bh)})}
+function rSet(){$("#s3").innerHTML=`<h1>Sozlamalar</h1><div class="card"><label class="sw"><span>Ovozli taymer</span><input type="checkbox" id="snd" ${S.snd?"checked":""}></label><b>Dam olish vaqti</b><div class="seg" style="margin-top:8px">${[15,30,45,60].map(v=>`<button data-r="${v}" class="${S.rest==v?"on":""}">${v}s</button>`).join("")}</div></div><button class="btn o" id="rst" style="color:#ff453a">Natijalarni nollash</button>`}
+function tab(i){$$("main section").forEach((s,j)=>s.hidden=j!=i);$$("nav button").forEach((b,j)=>b.classList.toggle("on",j==i));[rT,rC,rS,rSet][i]()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+if(D.tab!=null)tab(+D.tab);else if(D.g){S.goal=D.g;S.day=Math.max(0,...S.done[D.g])+1;save();rT()}else if(D.d){S.day=+D.d;save();rT()}else if(D.m)V.setMode(D.m);else if(D.x)openX(D.x);else if(D.f!=null){F=D.f;rC()}else if(D.r){S.rest=+D.r;save();rSet()}
+else if(b.id=="go")start();else if(b.id=="bm"){S.w=+$("#iw").value||"";S.h=+$("#ih").value||"";save();rS()}
+else if(b.id=="rst"&&confirm("Barcha natijalar o‘chiriladi. Davom etasizmi?")){S.done={fat:[],mus:[],morn:[]};S.log=[];S.day=1;save();rSet()}});
+document.addEventListener("change",e=>{if(e.target.id=="snd"){S.snd=e.target.checked?1:0;save();if(S.snd)beep()}});
+$("#wl").hidden=!!S.name;$("#wl").classList.toggle("on",!S.name);$("#wb").onclick=()=>{S.name=$("#wn").value.trim()||"do‘st";save();$("#wl").classList.remove("on");aci();rT()};
+tab(0);
+</script></body></html>
